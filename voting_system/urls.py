@@ -22,6 +22,8 @@ from django.urls import path, include
 
 from users import views as user_views
 from voting import views as voting_views
+from django.views.static import serve
+from django.conf.urls import url
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -50,6 +52,8 @@ urlpatterns = [
     path('about/', voting_views.about_page, name='about-page'),
     path('contact/', voting_views.contact_us, name='contact'),
     path('camera/save-image/', voting_views.save_image, name="save-image")
+    url(r'^media/(?P<path>.*)$', serve,{'document_root':       settings.MEDIA_ROOT}), 
+    url(r'^static/(?P<path>.*)$', serve,{'document_root': settings.STATIC_ROOT}), 
 
 ]
 
